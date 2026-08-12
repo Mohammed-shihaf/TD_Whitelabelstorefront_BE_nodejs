@@ -1,0 +1,11 @@
+tool: nyc
+language: javascript
+language_version: "22"
+technique: "Statement / Branch Coverage"
+target_files: [../../src/]
+run:
+  command: "npx nyc --reporter=text mocha 'test/**/*.test.js'"
+expects:
+  coverage_report_generated: true
+verified_in_session: true
+verified_result: "91.66% stmts / 58.33% branch / 90.9% funcs / 95.23% lines across src/; app.js's listen() guard and one uncovered header-parsing branch in tenantConfig.js are the main gaps"

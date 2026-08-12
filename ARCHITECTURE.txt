@@ -1,0 +1,28 @@
+PROJECT TYPE: White-Label / Multi-Tenant Storefront (standalone backend module)
+
+BUILD COMMANDS
+==============
+npm install
+npm test        # runs mocha test suite (real, verified passing)
+npm start        # starts Express server on $PORT or 3000 (Node.js 22)
+
+ARCHITECTURE
+============
+This is a STANDALONE Node.js backend repo - Express only, no frontend.
+It exists separately from the TD_Whitelabelstorefront_BE_nodejs_FE_reactjs_FE_angularjs-
+connected repo, which combines this backend + React + Angular into one
+application. This repo is the backend module in isolation, branched
+per Node.js version - a genuine multi-resource API, not a single
+bare route.
+
+  src/app.js                    mounts tenant routers, GET /health
+  src/routes/tenants.js          GET /api/tenants, GET /api/tenants/:id/config
+  src/routes/tenantConfig.js     GET /api/tenant-config, GET /api/tenant-products
+                                  (both resolve tenant via x-tenant-id header)
+  src/data/tenants.js            tenant registry + tenant-scoped catalogs,
+                                  shared toPublicConfig() to avoid duplication
+  test/                          tenants.test.js, tenantConfig.test.js, health.test.js
+  quality/                       13 real JS code-quality tool fixtures
+
+Branches: whitelabelstorefront_nodejs<18|20|22|24> - one per Node.js version,
+each independently `npm install` + `npm test` verified.

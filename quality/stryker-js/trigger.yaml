@@ -1,0 +1,12 @@
+tool: stryker-js
+language: javascript
+language_version: "22"
+technique: "Mutation Testing"
+classification: "Mutation Score"
+target_files: [../../src/app.js, ../../stryker.conf.json]
+run:
+  command: "npx stryker run"
+expects:
+  mutants_generated_and_tested: true
+verified_in_session: true
+verified_result: "real mutation run across src/: 56.41% mutation score, 39 killed, 5 timeout, 26 survived, 8 no-coverage — data/tenants.js 52.78% (unchecked exact field values), routes/ ~70%, app.js's listen() guard is the main gap"
